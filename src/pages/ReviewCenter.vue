@@ -55,7 +55,7 @@ function inspect(p:Project,m:Milestone){selected.value={pid:p.id,mid:m.id}}
   </section>
   <el-empty v-if="!groups.length" description="暂无符合筛选条件的项目" />
   <TeacherProjectDialog v-model="previewOpen" :project="preview" :application="application" />
-  <el-dialog :model-value="!!selected" title="成果批阅" width="min(1200px,96vw)" top="4vh" destroy-on-close @close="selected=undefined"><ReviewWorkbench v-if="project && milestone" :key="project.id+milestone.id" :project="project" :milestone="milestone" @done="selected=undefined" /></el-dialog>
+  <el-dialog append-to-body :model-value="!!selected" title="成果批阅" width="min(1200px,96vw)" top="4vh" destroy-on-close @close="selected=undefined"><ReviewWorkbench v-if="project && milestone" :key="project.id+milestone.id" :project="project" :milestone="milestone" @done="selected=undefined" /></el-dialog>
   <div v-if="application && !previewOpen" class="review-decision-bar"><span>待审核 {{reviewable.length}} 项</span><el-button v-if="bulkIds.length" @click="bulkIds=[]">清除选择</el-button><el-button type="primary" :disabled="!batchProjects.length" :loading="bulkBusy" @click="bulkApprove">批量审核 · 通过{{bulkIds.length?'所选':'全部'}} {{batchProjects.length}} 项</el-button></div>
  </div>
 </template>

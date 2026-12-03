@@ -173,9 +173,9 @@ async function saveEdit() {
     </div>
 
 
-    <el-dialog v-model="shareOpen" title="项目分享" width="min(800px, 95vw)"><SharePanel :project="p" /></el-dialog>
+    <el-dialog append-to-body v-model="shareOpen" title="项目分享" width="min(800px, 95vw)"><SharePanel :project="p" /></el-dialog>
     <ProjectDecisionBar v-if="teacher && (inApplicationReview || p.status==='待审核')" :project="p" />
-    <el-dialog v-model="editing" title="修改项目申请" width="min(640px,94vw)">
+    <el-dialog append-to-body v-model="editing" title="修改项目申请" width="min(760px, 94vw)">
       <el-form label-position="top">
         <el-form-item label="项目名称" required><el-input v-model="edit.name" /></el-form-item>
         <el-form-item label="项目简介" required><MarkdownInput v-model="edit.description" :rows="3" /></el-form-item>

@@ -71,7 +71,7 @@ async function reset() {
     </el-table>
   </section>
   <ClassEnrollment v-if="manageable" v-model="importing" :class-id="classId" />
-  <el-dialog v-model="adding" title="添加学生" width="min(510px,94vw)" :close-on-click-modal="!busy">
+  <el-dialog append-to-body v-model="adding" title="添加学生" width="min(510px,94vw)" :close-on-click-modal="!busy">
     <el-form label-position="top" @submit.prevent="add">
       <div class="form-grid">
         <el-form-item label="姓名" required><el-input v-model.trim="student.name" maxlength="60" /></el-form-item>
@@ -84,7 +84,7 @@ async function reset() {
     </el-form>
     <template #footer><el-button :disabled="busy" @click="adding=false">取消</el-button><el-button type="primary" :loading="busy" :disabled="!student.name || !/^[0-9]{10}$/.test(student.number)" @click="add">添加学生</el-button></template>
   </el-dialog>
-  <el-dialog :model-value="!!resetting" :title="'重置密码 · ' + (resetting?.name || '')" width="min(450px,94vw)" @close="resetting=undefined;password=''">
+  <el-dialog append-to-body :model-value="!!resetting" :title="'重置密码 · ' + (resetting?.name || '')" width="min(450px,94vw)" @close="resetting=undefined;password=''">
     <el-form label-position="top" @submit.prevent="reset">
       <el-form-item label="新密码" required><el-input v-model="password" type="password" show-password maxlength="128" autocomplete="new-password" placeholder="请输入至少 8 位密码" /></el-form-item>
     </el-form>

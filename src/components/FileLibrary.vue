@@ -259,21 +259,21 @@ async function saveFile(){
   </div>
  </section>
   <LibraryActivity v-if="details" v-model="activityOpen" :project-id="activityProject" @changed="store.load()" />
-  <el-dialog v-model="distribute" title="分发到班级资料库" width="min(460px,94vw)">
+  <el-dialog append-to-body v-model="distribute" title="分发到班级资料库" width="min(460px,94vw)">
     <p>已选择 {{selected.length}} 份资料</p>
     <el-select v-model="classIds" multiple filterable placeholder="选择接收资料的教学班"><el-option v-for="tc in store.state?.teachingClasses" :key="tc.id" :label="tc.name" :value="tc.id" /></el-select>
     <template #footer><el-button @click="distribute=false">取消</el-button><el-button type="primary" :disabled="!classIds.length" :loading="saving" @click="sendFiles">确认分发</el-button></template>
   </el-dialog>
   <FilePreviewDialog :file="preview?.file" :url="preview ? endpoint(preview) : ''" @close="preview=undefined" />
-  <el-dialog v-model="folderEditor" :title="editingFolder ? '重命名文件夹' : '新建文件夹'" width="min(420px, 92vw)">
+  <el-dialog append-to-body v-model="folderEditor" :title="editingFolder ? '重命名文件夹' : '新建文件夹'" width="min(420px, 92vw)">
     <el-form label-position="top" @submit.prevent="saveFolder"><el-form-item label="文件夹名称"><el-input v-model="newName" maxlength="80" /></el-form-item></el-form>
     <template #footer><el-button @click="folderEditor=false">取消</el-button><el-button type="primary" :disabled="!newName.trim()" :loading="saving" @click="saveFolder">{{editingFolder?'保存':'新建'}}</el-button></template>
   </el-dialog>
-  <el-dialog :model-value="!!moving" title="移动资料" width="min(440px, 92vw)" @close="moving=undefined">
+  <el-dialog append-to-body :model-value="!!moving" title="移动资料" width="min(440px, 92vw)" @close="moving=undefined">
     <el-form label-position="top"><el-form-item label="目标文件夹"><el-select v-model="destination" filterable><el-option value="" label="资料根目录" /><el-option v-for="folder in destinations" :key="folder.key" :value="folder.localId" :label="pathLabel(folder)" /></el-select></el-form-item></el-form>
     <template #footer><el-button @click="moving=undefined">取消</el-button><el-button type="primary" :loading="saving" :disabled="destination===(moving?.file.folderId || '')" @click="moving && move(moving,destination)">移动</el-button></template>
   </el-dialog>
-  <el-dialog :model-value="!!editing" title="编辑资料" width="min(440px, 92vw)" @close="editing=undefined">
+  <el-dialog append-to-body :model-value="!!editing" title="编辑资料" width="min(440px, 92vw)" @close="editing=undefined">
     <el-form label-position="top"><el-checkbox v-if="editing?.directory.scope.personal && store.user?.role==='teacher'" v-model="editDownload">允许学生下载</el-checkbox><el-form-item label="文件名称"><el-input v-model="editName" /></el-form-item><el-form-item label="分类"><el-select v-model="editCategory"><el-option v-for="item in fileCategories" :key="item" :value="item" /></el-select></el-form-item></el-form>
     <template #footer><el-button @click="editing=undefined">取消</el-button><el-button type="primary" :loading="saving" @click="saveFile">保存</el-button></template>
   </el-dialog>

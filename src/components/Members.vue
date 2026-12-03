@@ -44,7 +44,7 @@ const userName = (id: string) => s.value.users.find(u => u.id === id)?.name || i
     </el-table-column>
   </el-table>
   <p class="muted">贡献比例仅在最终验收提交时由提交成员填写，提交后由教师确认；审核中不可修改。</p>
-  <el-dialog v-model="dialog" title="我的职责与个人贡献" width="600px">
+  <el-dialog append-to-body align-center v-model="dialog" title="我的职责与个人贡献" width="min(760px, 94vw)">
     <el-form label-position="top">
       <el-form-item label="职责" required><el-input v-model="form.role" /></el-form-item>
       <el-form-item label="个人贡献说明" required><MarkdownInput v-model="form.description" :rows="4" /></el-form-item>

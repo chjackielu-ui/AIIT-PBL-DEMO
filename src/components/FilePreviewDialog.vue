@@ -10,7 +10,7 @@ defineEmits<{close:[]}>()
 </script>
 
 <template>
-  <el-dialog :model-value="!!file" :title="file?.name" width="min(900px, 94vw)" destroy-on-close @close="$emit('close')">
+  <el-dialog :model-value="!!file" :title="file?.name" width="min(900px, 94vw)" append-to-body align-center destroy-on-close @close="$emit('close')">
     <FilePreview v-if="file" :key="url" :file="file" :url="url" />
     <template #footer>
       <a v-if="file && (file.downloadable!==false || store.user?.role!=='student' || url.startsWith('/api/library/'))" class="actions file-preview-download" :href="url + '?download=true'" download><Download :size="15" />下载原文件</a>

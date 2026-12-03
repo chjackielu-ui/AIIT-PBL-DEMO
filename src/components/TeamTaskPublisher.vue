@@ -23,7 +23,7 @@ async function save(){
 </script>
 <template>
   <el-button @click="start">布置工作项</el-button>
-  <el-dialog v-model="open" title="布置工作项" width="min(560px,94vw)">
+  <el-dialog append-to-body v-model="open" title="布置工作项" width="min(760px, 94vw)">
     <el-form label-position="top">
       <el-form-item label="任务标题" required><el-input v-model="form.title" /></el-form-item>
       <el-form-item label="负责学生" required><el-select v-model="form.ownerId"><el-option v-for="id in project.memberIds" :key="id" :value="id" :label="store.state?.users.find(u=>u.id===id)?.name || id" /></el-select></el-form-item>

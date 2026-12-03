@@ -50,7 +50,7 @@ async function save(op: string, data: Record<string,unknown>) {
     <span class="muted">{{n.read ? '已读' : '查看通知'}}</span>
   </button>
   <el-empty v-if="!notices.length" description="暂无通知" :image-size="64" />
-  <el-dialog v-model="settings" title="通知设置" width="min(470px, 94vw)">
+  <el-dialog append-to-body v-model="settings" title="通知设置" width="min(470px, 94vw)">
     <h3 class="notification-settings-title">接收通知</h3>
     <div v-for="item in notificationTypes" :key="item.type" class="notification-setting">
       <span>{{item.label}}</span>

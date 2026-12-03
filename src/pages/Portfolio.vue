@@ -146,7 +146,7 @@ async function remove(id: string) {
     </template>
     <PortfolioTimeline :records="group?.records || records" :projects="s.projects" :tasks="s.tasks" :month="month" @select="goToMonth" />
   </template>
-  <el-dialog v-model="dialog" :title="form.id ? '编辑历史补录' : '历史项目补录'" width="min(680px, 94vw)">
+  <el-dialog append-to-body align-center v-model="dialog" :title="form.id ? '编辑历史补录' : '历史项目补录'" width="min(760px, 94vw)">
     <el-alert title="本记录将标注为历史补录，未经教师认证。" :closable="false" />
     <el-form label-position="top">
       <div class="form-grid">

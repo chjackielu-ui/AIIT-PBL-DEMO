@@ -87,6 +87,8 @@ p {overflow-wrap: anywhere}
 .el-dialog, .el-popper, .el-message {box-shadow: none !important; border: 1px solid var(--line); border-radius: var(--radius)}
 .el-dialog {max-width: calc(100vw - 32px); max-height: calc(100vh - 48px); display: flex; flex-direction: column; margin-top: 24px !important}
 .el-dialog__body {overflow: auto; min-height: 0}
+/* align-center 弹窗：用 margin:auto 在 flex 遮罩内垂直居中；内容超高时从顶部开始滚动，不会被裁切 */
+.el-dialog.is-align-center {margin: auto !important}
 .el-dialog__header {padding-bottom: var(--s4); border-bottom: 1px solid var(--line); margin-bottom: var(--s4)}
 .el-dialog__footer {display: flex; gap: var(--s2); justify-content: flex-end; padding-top: var(--s4)}
 .el-overlay-dialog {overflow: auto}
@@ -726,7 +728,8 @@ code.hljs {padding: var(--s4); line-height: 1.6}
 
 /* ===== 细节动效：页面切换、卡片悬浮、侧边栏、按钮按压 ===== */
 /* 路由切换入场：Shell 的 RouterView 带 :key="route.path"，每次切页都会重建，动画自然重播 */
-@keyframes page-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+/* 只做透明度过渡：动画里的 transform 会让祖先成为包含块，导致内部 fixed 弹窗错位 */
+@keyframes page-in { from { opacity: 0; } to { opacity: 1; } }
 .app-main main > * { animation: page-in .2s cubic-bezier(.22, .68, .32, 1) both; }
 
 /* 项目/教学班卡片悬停轻微上浮，配合阴影加深 */

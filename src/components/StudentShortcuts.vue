@@ -65,7 +65,7 @@ async function save() {
       </template>
     </div>
   </section>
-  <el-dialog v-model="editing" title="编辑快捷导航" width="min(520px, 94vw)" :close-on-click-modal="!saving">
+  <el-dialog append-to-body v-model="editing" title="编辑快捷导航" width="min(480px, 92vw)" :close-on-click-modal="!saving">
     <p class="muted">{{ draft.length }} / 6 个入口，按下列顺序显示。</p>
     <ol class="shortcut-order">
       <li v-for="(id,index) in draft" :key="id">
