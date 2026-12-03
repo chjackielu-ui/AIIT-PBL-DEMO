@@ -149,8 +149,8 @@ const files = (ids: string[]) => props.project.files.filter(f => ids.includes(f.
       </article>
     </el-collapse-item>
   </el-collapse>
-  <el-dialog :model-value="dialog && grading" title="结项成果批阅" width="min(1200px, 96vw)" destroy-on-close @close="dialog=false"><ReviewWorkbench v-if="dialog && grading && finalMilestone" :project="project" :milestone="finalMilestone" @done="dialog=false" /></el-dialog>
-  <el-dialog :model-value="dialog && !grading" @close="dialog=false" title="提交结项材料" width="min(1000px,96vw)">
+  <el-dialog append-to-body :model-value="dialog && grading" title="结项成果批阅" width="min(1200px, 96vw)" destroy-on-close @close="dialog=false"><ReviewWorkbench v-if="dialog && grading && finalMilestone" :project="project" :milestone="finalMilestone" @done="dialog=false" /></el-dialog>
+  <el-dialog append-to-body :model-value="dialog && !grading" @close="dialog=false" title="提交结项材料" width="min(1000px,96vw)">
     <el-form label-position="top">
       <h2>成果材料</h2>
       <el-form-item label="项目总结 / 项目介绍" required><MarkdownInput v-model="form.summary" :rows="3" /></el-form-item>
@@ -194,7 +194,7 @@ const files = (ids: string[]) => props.project.files.filter(f => ids.includes(f.
       <el-button type="primary" :disabled="!totalOk || !!attachmentIssue" :loading="busy" @click="submit">提交结项审核</el-button>
     </template>
   </el-dialog>
-  <el-dialog v-model="returnDialog" title="退回结项材料" width="560px">
+  <el-dialog append-to-body v-model="returnDialog" title="退回结项材料" width="560px">
     <MarkdownInput v-model="returnComment" :rows="4" placeholder="填写需要补充或修改的内容" />
     <template #footer>
       <el-button @click="returnDialog = false">取消</el-button>

@@ -142,7 +142,7 @@ function removeAvatar() {
     </div>
   </div>
 
-  <el-dialog v-model="detailsOpen" title="编辑个人资料" width="min(580px,94vw)" :close-on-click-modal="!saving">
+  <el-dialog append-to-body v-model="detailsOpen" title="编辑个人资料" width="min(760px, 94vw)" :close-on-click-modal="!saving">
     <el-form label-position="top" @submit.prevent="saveDetails">
       <el-form-item label="个性签名"><el-input v-model="profile.bio" type="textarea" :rows="3" :maxlength="160" show-word-limit /></el-form-item>
       <el-form-item label="感兴趣的方向">
@@ -159,7 +159,7 @@ function removeAvatar() {
     <template #footer><el-button :disabled="saving" @click="detailsOpen = false">取消</el-button><el-button type="primary" :loading="saving" @click="saveDetails">保存</el-button></template>
   </el-dialog>
 
-  <el-dialog v-model="passwordOpen" title="修改密码" width="min(480px,94vw)" :close-on-click-modal="false" @closed="clearPassword">
+  <el-dialog append-to-body v-model="passwordOpen" title="修改密码" width="min(480px, 92vw)" :close-on-click-modal="false" @closed="clearPassword">
     <el-form label-position="top" @submit.prevent="savePassword">
       <el-form-item label="当前密码"><el-input v-model="password.currentPassword" type="password" show-password autocomplete="current-password" :maxlength="128" /></el-form-item>
       <el-form-item label="新密码"><el-input v-model="password.newPassword" type="password" show-password autocomplete="new-password" placeholder="至少 8 个字符" :maxlength="128" /></el-form-item>

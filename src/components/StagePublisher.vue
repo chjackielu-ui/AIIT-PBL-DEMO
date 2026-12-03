@@ -89,7 +89,7 @@ function remove(m: Milestone) {
       </el-collapse-item>
     </el-collapse>
   </section>
-  <el-dialog v-model="opened" :title="changing?'修改任务':'发布任务'" width="min(680px,94vw)" destroy-on-close>
+  <el-dialog append-to-body v-model="opened" :title="changing?'修改任务':'发布任务'" width="min(760px, 94vw)" destroy-on-close>
     <el-form ref="formRef" :model="form" :rules="rules" label-position="top">
       <el-form-item label="任务名称" prop="name"><el-input v-model="form.name" maxlength="100" /></el-form-item>
       <el-form-item v-if="!form.isFinal" label="上级阶段（可选）">

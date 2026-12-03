@@ -97,8 +97,8 @@ const users = computed(() => {
       </template>
     </el-table-column>
   </el-table>
-  <el-dialog :model-value="!!dialog" :title="(target?.name || '') + (dialog === 'permissions' ? ' · 教师权限' : ' · 账号密码')"
-    width="min(520px,94vw)" @close="dialog = undefined; password = ''">
+  <el-dialog append-to-body :model-value="!!dialog" :title="(target?.name || '') + (dialog === 'permissions' ? ' · 教师权限' : ' · 账号密码')"
+    width="min(760px, 94vw)" @close="dialog = undefined; password = ''">
     <el-checkbox-group v-if="dialog === 'permissions'" v-model="selectedPermissions">
       <el-checkbox v-for="(label,key) in permissionLabels" :key="key" :value="key">{{label}}</el-checkbox>
     </el-checkbox-group>
